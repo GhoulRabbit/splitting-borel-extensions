@@ -1,0 +1,1590 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HB}{H^2_{\mathrm{Bor}}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\tail}{\forall^{\!*}}
+\newcommand{\stage}[2]{s_{#1}(#2)}
+\newcommand{\Sig}[1]{\symbfup{\Sigma}^{0}_{#1}}
+\newcommand{\Pie}[1]{\symbfup{\Pi}^{0}_{#1}}
+\newcommand{\Dif}[1]{\mathrm D(\Pie{#1})}
+\newcommand{\Gam}{\symbfup{\Gamma}}
+\newcommand{\infseq}{\N^{\N}}
+\newcommand{\Zseq}{\Z^{\N}}
+\newcommand{\pinf}{\mathfrak c}
+\hypersetup{pdftitle={Splitting Borel extensions by Fréchet spaces},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Splitting Borel extensions by Fréchet spaces\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 19 December 2026
+\end{center}
+\noindent\textbf{Abstract.}
+Let $P$ be a non-Archimedean abelian Polish group and let $E$ be a
+separable real Fréchet space. A nonsplit Borel abelian extension of $P$
+by $E$ exists exactly when $P$ contains a closed copy of $\Zseq$
+and $E$ is not a quojection. Every nonsplit class remains nonsplit
+on some such copy. We compute the obstruction by
+solving the cocycle equation in the Banach completions of $E$ and
+testing whether the solutions can be made compatible. A single
+jointly continuous family represents every continuous family up
+to coboundaries by a continuous change of parameter. It also
+represents every Borel family by a Borel change of parameter.
+Splitting is Borel in all such families. We determine the sharp
+complexity in terms of a separation problem between pairs of
+completions, and classify the possible Borel classes. Their ranks
+are unbounded in the countable ordinals even for $P=\Zseq$. The
+first difference class is $\Dif5$.
+
+\section{A primitive in each completion}\label{sec:start}
+
+Consider the space $s$ of rapidly decreasing real sequences. Write it
+as the intersection of the Hilbert spaces
+\[
+ V_n=\left\{u:\|u\|_n^2=\sum_{k\ge1}k^{2n-2}|u_k|^2<\infty\right\}
+ \qquad(n\ge1).
+\]
+One might try to solve an equation with values in $s$ by solving it
+in one $V_n$ at a time. Here is what goes wrong for the equation
+\begin{equation}\label{eq:delta}
+             f(x)+f(y)-f(x+y)=c(x,y).
+\end{equation}
+Take $x,y$ in the countable product of discrete copies of $\Z$.
+For each $i\ge1$ set $w_i=(k^{-i})_{k\ge1}$. Thus $w_i$ belongs to
+$V_i$ and lies outside $V_{i+1}$. For every integer $l$ truncate
+$lw_i$ to a finite sequence $a_i(l)$ so far out that
+\[
+        \|lw_i-a_i(l)\|_i\le 2^{-i},\qquad a_i(0)=0.
+\]
+Put
+\[
+         c(x,y)=\sum_{i\ge1}
+            \big(a_i(x_i+y_i)-a_i(x_i)-a_i(y_i)\big).
+\]
+In the $n$th norm each term with $i\ge n$ has size at most
+$3\cdot2^{-i}$, since the linear terms cancel. Hence $c$ is
+continuous with values in $s$. In $V_n$ it has the continuous primitive
+\[
+ f_n(x)=-\sum_{i<n}a_i(x_i)+\sum_{i\ge n}(x_iw_i-a_i(x_i)).
+\]
+Suppose $f$ were a Borel solution in $s$. Then $f_1-f$ would be a
+Borel homomorphism to $\ell^2$, hence continuous. It would vanish on
+a tail product, since a bounded subgroup of a normed space is zero.
+For every sufficiently large $i$, evaluation at the $i$th unit vector
+would give $w_i=f(e_i)+a_i(1)\in s$, a contradiction.
+
+The obstruction is visible on a sequence converging to zero. At any
+one coordinate we can change a primitive by a homomorphism. In a
+Banach space we can change only finitely many coordinates this way.
+Our first result shows that the same mechanism accounts for every
+failure of splitting in the following setting.
+
+\subsection{The splitting criterion}
+We use additive notation, and $\N$ indexes countable products.
+A Polish group is a topological group whose topology is separable
+and completely metrizable. A normalized symmetric cocycle on an
+abelian group $P$ with values in an abelian group $A$ is a map
+$c:P^2\to A$ satisfying
+\begin{align}
+ c(x,0)&=0,\qquad c(x,y)=c(y,x),\notag\\
+ c(x,y)+c(x+y,z)&=c(y,z)+c(x,y+z).                 \label{eq:cocycle}
+\end{align}
+Write $\delta f$ for the left side of \eqref{eq:delta}.
+For Polish groups let $\HB(P,A)$ be the group of these Borel
+cocycles modulo the $\delta f$ with $f$ Borel and $f(0)=0$.
+Thus we consider abelian extensions throughout. The twisted sum on
+$A\times P$ has law
+\begin{equation}\label{eq:twist}
+ (u,x)+(v,y)=(u+v+c(x,y),x+y).
+\end{equation}
+The map $x\mapsto(-f(x),x)$ splits the quotient exactly when
+$\delta f=c$. Two cocycles give equivalent Borel extensions, with the
+end groups fixed, exactly when their difference has a Borel primitive.
+Indeed, a map inducing the identity at both ends is translation by a
+function of $x$ in the first coordinate.
+
+A group is \emph{non-Archimedean} if open subgroups form a neighborhood
+base at zero. A Fréchet space is a \emph{quojection} if it is a
+countable inverse limit of Banach spaces with surjective bonding maps
+\cite{BMMMV}. This includes countable products of Banach spaces.
+All Fréchet spaces below are real and separable.
+
+\begin{theorem}\label{th:split}
+Let $P$ be a non-Archimedean abelian Polish group and $E$ a Fréchet
+space. The following are equivalent.
+\begin{enumerate}
+\item $\HB(P,E)\ne0$.
+\item $P$ contains a closed subgroup topologically isomorphic to
+$\Zseq$, and $E$ is not a quojection.
+\end{enumerate}
+Every nonzero class has nonzero restriction to some such subgroup.
+In the nonzero case $\dim_{\R}\HB(P,E)=2^{\aleph_0}$.
+There is a jointly continuous family $(c_t)_{t\in\R^{\N}}$ in which
+$c_t$ and $c_u$ are cohomologous exactly when $t_i=u_i$ for all
+sufficiently large $i$.
+\end{theorem}
+
+Divisibility of $E$ gives an abstract splitting in every case. The
+last assertion shows how much the Borel requirement can cost. Eventual
+equality of real sequences, usually denoted by $E_1$, does not Borel
+reduce to an orbit relation of a Polish group \cite[Theorem 4.2]{KL}. Thus on the
+nonsplit side even a single continuous family defeats any classification
+of this form, including classification by cosets of a Polishable
+subgroup.
+
+\subsection{How hard is the test?}
+A Borel family on a standard Borel parameter space $T$ means a jointly
+Borel function $(t,x,y)\mapsto c_t(x,y)$ whose sections are cocycles.
+We call the family continuous when $T$ is Polish and the function is
+jointly continuous. The \emph{splitting set} consists of the $t$ for
+which $c_t$ is a Borel coboundary. The \emph{equivalence relation}
+on $T$ compares $c_t$ and $c_u$ modulo Borel coboundaries.
+
+\begin{theorem}\label{th:overview}
+For fixed $P,E$ as above, splitting is Borel in every Borel family.
+On the splitting set one can choose primitives jointly Borel in
+$(t,x)$. A single continuous family represents all Borel families by Borel
+substitutions, with continuous substitutions for continuous families
+\textup{(Theorem~\ref{th:universal})}.
+
+Suppose $\HB(P,E)\ne0$. There is an exact Borel class $\Gam_E$,
+independent of $P$, with the following properties.
+\begin{enumerate}
+\item In every continuous family the splitting set and the equivalence
+relation belong to $\Gam_E$. In every Borel family the same bounds
+hold after a Polish refinement of the parameter topology preserving
+its Borel sets.
+\item In one continuous family the splitting set is $\Gam_E$-complete
+and the equivalence relation has exact potential class $\Gam_E$.
+\end{enumerate}
+Theorem~\ref{th:ranks} gives the class in terms of $E$.
+Theorem~\ref{th:list} lists its possible values as $E$ varies.
+\end{theorem}
+
+For example, the optimal class for $s$ is $\Sig4$, and for $s^{\N}$
+it is $\Pie5$. To distinguish the two cases one must ask which
+obstructions at a higher norm remain after the lower norms have been
+settled. This leads to the two-level separation test in
+Section~\ref{sec:rank}.
+
+\subsection{Background}
+Richter \cite[Questions 5.3 and 5.4]{Richter} asks about symmetric
+Borel cohomology over Baire space and over the $p$-adic integers.
+A group law on Baire space must be specified. We take the countable
+product of infinite cyclic groups, identifying the underlying discrete
+set of each factor with $\N$. Our results apply more generally to every
+non-Archimedean abelian Polish base. Over the $p$-adic integers the
+Fréchet coefficient groups considered here always give zero.
+Corollary~\ref{cor:discrete} also treats countable and prodiscrete
+coefficients over $\Zseq$.
+
+Casarosa, Codenotti and Lupini \cite[Lemmas 3.2 and 3.3,
+Theorem 3.56]{CCL} compare cocycles with Polish extensions and
+prove that $\Zseq$ is projective among pro-Lie abelian Polish groups.
+The Banach completions used here can be infinite dimensional, and
+projectivity in the pro-Lie category does not settle the question.
+Brown's theorem \cite[p.~73]{Brown} already identifies the
+Borel extensions here with Polish extensions, as detailed in
+\cite[Theorem 4.4]{Exact}. Together, these facts give
+Corollary~\ref{cor:discrete} for non-Archimedean coefficients.
+We include a direct category argument for the abelian case in
+Section~\ref{sec:real}, since its parameter version will select the
+local corrections for our primitives. For the Banach calculation we use the doubling
+argument of Hyers in the form familiar from quasi-homomorphisms
+\cite[Lemma 4]{Cabello}. We apply it to the defect itself, after
+making it locally bounded in a way that respects Borel parameters.
+
+The group-theoretic distinction in Theorem~\ref{th:split} occurs
+in the work of Ding and Gao on tameness \cite[Theorem 4.9]{DG}.
+We use rational coordinates adapted to their successive quotients.
+The complexity calculation uses the Borel classes of operator ranges,
+as studied by Lupini \cite{Lupini}. Here the subgroup defining the
+equivalence relation can fail to be Polishable. The new issue is that
+a coordinate test may fail finitely often at each of infinitely many
+levels, with a different exceptional set at every level.
+
+\section{From a Borel cocycle to a Polish extension}\label{sec:real}
+
+Here the base $P$ and the kernel $A$ can be arbitrary abelian Polish
+groups. A section of a quotient may be quite discontinuous. We first
+change the section just enough to recognize the topology at the
+identity. The change in the cocycle will be a coboundary.
+
+On each abelian Polish group we use a compatible complete invariant
+metric, writing $|a|$ for the distance of $a$ from zero. To see why
+such a metric is available, take a compatible invariant metric and
+complete the group. The original group is a dense $G_\delta$ subgroup
+of the completion. A proper coset would be a disjoint dense $G_\delta$.
+We use the Baire category theorem, the Kuratowski--Ulam theorem and
+Borelness of category quantifiers in the forms of \cite[Sections
+8 and 16]{Kechris}. In particular, for a Borel set in a product, having
+comeager section in a fixed open set of the Polish second factor is
+a Borel condition on the first coordinate. This follows also by
+testing nonmeagerness in basic open sets and using the Baire property
+to pass to complements.
+
+\begin{lemma}\label{lem:rect}
+Let $c:P^2\to A$ be a Borel cocycle. Given an open neighborhood $W$
+of zero and $\epsilon>0$, there are an open neighborhood $D\subset W$
+of zero and a Borel map $b:P\to A$, vanishing at zero and off $W$,
+such that
+\[
+                 |c(h,k)-\delta b(h,k)|\le 9\epsilon
+                         \qquad (h,k\in D).
+\]
+If $|c|\le R$ on $W^2$, we can require $|b|\le R+3\epsilon$.
+For a Borel family and a countable menu of $W$'s, these choices
+can be made Borel in the parameters, with $D$ from a fixed countable
+neighborhood base.
+\end{lemma}
+
+\begin{proof}
+Cover $A$ by countably many open balls of radius $\epsilon$.
+One inverse image is nonmeager in $W^2$, so $c$ lies in a single
+such ball on a comeager part of some nonempty open rectangle
+$U\times V\subset W^2$. Choose nonempty open $U_0,V_0$ and a
+neighborhood $H\subset W$ of zero with
+$U_0+H\subset U$ and $V_0+H\subset V$. Fix $h\in H$.
+For comeager many $(x,y)\in U_0\times V_0$ both $(x+h,y)$ and
+$(x,h+y)$ belong to the good part of the rectangle. Equation
+\eqref{eq:cocycle} gives
+\[
+          |c(x,h)-c(h,y)|=|c(x,h+y)-c(x+h,y)|<2\epsilon.
+\]
+Fixing one good $y$ shows that $c(x,h)$ lies generically in one
+ball of radius $2\epsilon$. We do not need to select $y$. For $b(h)$
+use the first point of a fixed dense list in $A$ satisfying
+\[
+       |c(x,h)-b(h)|<3\epsilon
+               \quad\text{for comeager many }x\in U_0 .
+\]
+Put $b(0)=0$ and extend by zero outside $H$. The bound for $b$ follows
+by choosing one such $x$. All choices so far use countable lists of
+points or basic open sets and the Borel category quantifier.
+
+Shrink to a neighborhood $D\subset H$ with $D+D\subset H$ and
+$U_0\cap(U_0-h)\ne\varnothing$ for $h\in D$. For $h,k\in D$, choose
+$x$ in this intersection so that $c(x,h),c(x+h,k),c(x,h+k)$ are
+within $3\epsilon$ of $b(h),b(k),b(h+k)$ respectively. These
+requirements are simultaneously comeager in the intersection.
+Now use
+\[
+                    c(h,k)=c(x,h)+c(x+h,k)-c(x,h+k).
+\]
+The same countable choices give $D$ as asserted.
+\end{proof}
+
+\begin{proposition}\label{prop:polish}
+The twisted sum \eqref{eq:twist} of any symmetric normalized Borel
+cocycle carries a Polish group topology with the given product Borel
+structure. It induces the original topology on the kernel and has
+the original quotient topology on $P$. If $P$ is non-Archimedean,
+the cocycle is Borel cohomologous to a continuous one.
+\end{proposition}
+
+\begin{proof}
+Start with $c_0=c$ and $W_0=P$. At step $n\ge1$ apply
+Lemma~\ref{lem:rect} to $c_{n-1}$ on $W_{n-1}$ with
+$9\epsilon_n=2^{-n}$. Take $W_n=D$ and $c_n=c_{n-1}-\delta b_n$.
+For $n\ge2$ the uniform bound for $b_n$ is
+$2^{1-n}+2^{-n}/3$. Thus $b=\sum_n b_n$ is Borel and the tails are
+uniformly small. On $W_n^2$ the cocycle $d=c-\delta b$ is bounded by
+$2^{-n}+3\sum_{j>n}\sup |b_j|$. In particular $d$ is continuous at
+$(0,0)$. The coordinate change $(u,x)\mapsto(u+b(x),x)$ carries the
+law for $c$ to the law for $d$.
+
+For the law of $d$, use the ordinary open rectangles about $(0,0)$ as
+a neighborhood base there. The difference formula
+\[
+       (u,x)-(v,y)=(u-v-d(x-y,y),x-y)
+\]
+shows that every such rectangle contains the difference of a smaller
+one with itself. Translates give a Hausdorff metrizable group topology,
+since the group is abelian and the base can be taken countable. The
+rectangles are neighborhoods. We make no assertion that they are
+open at all their points. The kernel has its prescribed topology and
+the quotient map is continuous and open, by the neighborhood base.
+Lifts of a countable dense set in $P$, translated by a countable dense
+set in the kernel, are dense.
+
+For completeness, take a Cauchy sequence and subtract a fixed lift
+of the limit of its projection. The remaining terms $(u_j,x_j)$ have
+$x_j\to0$. By the difference formula and continuity of $d$ at zero,
+the $u_j$ are Cauchy and have a limit $u$. The translated sequence
+converges to $(u,0)$. This proves completeness for the group
+uniformity. Translates of the basic rectangles are product Borel.
+Each open set is a countable union of such translates, by applying
+second countability to their interiors. The Borel isomorphism theorem
+now gives equality of Borel structures. A Borel isomorphism between
+Polish groups which is a homomorphism is a homeomorphism
+\cite[Theorem 9.10]{Kechris}, so this topology is unique.
+
+Suppose finally that $P$ is non-Archimedean. The open quotient map
+has a continuous section. Indeed, cover its domain by countably many
+open sets of diameter less than $1$ in a complete metric, then partition
+$P$ into clopen sets subordinate to their images. This partition
+exists by disjointizing a countable clopen refinement. Within each
+chosen open set repeat with open sets of diameter less than $1/2$
+whose closures lie in that set. Continue with diameters going to zero.
+For a point of $P$ the nested closures determine a unique point of
+its closed fiber. Agreement on a clopen piece bounds the distance of
+the resulting lifts by its stage diameter. This gives the section.
+Subtract its value at zero to normalize it. Its addition defect is a
+continuous kernel-valued cocycle, and differs from the original one
+by the coboundary of the Borel difference of the sections.
+\end{proof}
+
+This proves that Borel extension classes agree with equivalence
+classes of short exact sequences of abelian Polish groups with the
+specified ends. For the reverse passage use a Borel section of the
+open quotient map. The preceding construction with Borel partitions
+in place of clopen ones supplies such a section. Normalizing the
+section and translating in the kernel gives the coordinates
+\eqref{eq:twist}.
+
+\begin{corollary}\label{cor:discrete}
+For any non-Archimedean abelian Polish group $A$,
+$\HB(\Zseq,A)=0$. In particular this holds for countable discrete
+coefficients and for $A=\Zseq$.
+\end{corollary}
+
+\begin{proof}
+Use a continuous representative. Given an open subgroup $U$ in $A$,
+choose a small open subgroup $W$ in the base with $c(W,W)\subset U$.
+Then $U\times W$ is an open subgroup for the twisted law. These give
+a neighborhood base. Choose lifts $z_i$ of the unit vectors with
+$z_i\to0$, using the continuous section. For every integer sequence
+$x$ the sum $\sum_i x_i z_i$ converges, since every sufficiently late
+term belongs to any prescribed basic subgroup, independently of
+$x$. The same observation gives continuity of the resulting
+homomorphic section.
+\end{proof}
+
+\section{Banach coefficients and rational coordinates}\label{sec:columns}
+
+From now on $P$ is non-Archimedean. Fix a decreasing base of open
+subgroups
+\[
+               P=U_0\supseteq U_1\supseteq U_2\supseteq\cdots .
+\]
+In a Banach space boundedness of the defect on one of these subgroups
+suffices. We record the parameter dependence, which we will need
+when measuring the complexity of splitting.
+
+\begin{proposition}\label{prop:banach}
+Let $V$ be a separable real Banach space. For a Borel family of
+$V$-valued cocycles $c_t$ on $P$, there is a jointly Borel choice
+$\theta(t,x)$ of primitives. If $c_t$ is continuous, every Borel
+primitive of $c_t$ is continuous. For a continuous family, locally
+in $t$ there is a common $U_i$ on which primitives can be chosen
+jointly continuously.
+\end{proposition}
+
+\begin{proof}
+First let $d$ be bounded on $U_i^2$. On $U_i$ put
+\begin{equation}\label{eq:double}
+        u(x)=\sum_{j\ge0}2^{-j-1}d(2^jx,2^jx).
+\end{equation}
+For $v(x)=d(x,x)$ one has
+\[
+             \delta v(x,y)=2d(x,y)-d(2x,2y).
+\]
+Indeed, double the sum of $(0,x)$ and $(0,y)$ in the group for $d$
+and compare with the sum of their doubles. The coboundary of the first
+$k$ terms in \eqref{eq:double} is therefore
+$d(x,y)-2^{-k}d(2^kx,2^ky)$. The series converges uniformly and gives
+$\delta u=d$. For a continuous family, continuity at $(t_0,0,0)$
+gives a uniform bound on a product of a neighborhood of $t_0$
+and $U_i^2$. The same series then gives the local assertion. Any
+other Borel primitive differs on that subgroup by a Borel homomorphism,
+which is continuous. Continuity near zero gives continuity everywhere
+by \eqref{eq:delta}.
+
+For the Borel assertion, one application of Lemma~\ref{lem:rect} gives
+$d_t=c_t-\delta b_t$ bounded on some $U_i^2$, with $i$ Borel in $t$.
+We may work on a piece with fixed $i$. Adding back $b_t$ in
+\eqref{eq:double} gives a jointly Borel primitive $f_t$ on $U_i$.
+
+To extend, define a retraction onto $V$ on the part of the group
+\eqref{eq:twist} over $U_i$ by $R_t(v,x)=v+f_t(x)$. The assertion
+that $R_t$ is a homomorphism is precisely $\delta f_t=c_t$. Enumerate
+representatives of the countable discrete quotient $P/U_i$, and
+adjoin their lifts $(0,x_j)$ one at a time. When adjoining $z$, let
+$l$ be the least positive integer with $lz$ in the old subgroup,
+if there is one. Assign $R_t(z)=R_t(lz)/l$ in that case and assign
+zero otherwise. For $w$ in the old subgroup extend by
+\[
+                    R_t(w+kz)=R_t(w)+kR_t(z).
+\]
+The integers $k$ with $kz$ in the old subgroup form either
+$l\Z$ or $\{0\}$, so the assignment is well defined. Subgroup
+membership and the choice of a decomposition can be decided in
+$P/U_i$, independently of $t$. All operations upstairs are jointly
+Borel in $t$. On the union we have the desired primitive
+$\theta(t,x)=R_t(0,x)$.
+\end{proof}
+
+\subsection{The coordinates that a correction can change}
+
+The vector spaces $D_i=\Q\otimes_{\Z}(P/U_i)$ are countable as sets.
+For $i\ge1$ choose $B_i\subseteq U_{i-1}$ whose images form a basis
+of the kernel of $D_i\to D_{i-1}$. Such images span the kernel by
+exactness of rationalization. The images of $B_1,\ldots,B_i$
+together form a basis of $D_i$, by induction. For $b\in B_i$ write
+$\lambda_b:P\to\Q$ for the corresponding coordinate through $D_i$.
+These homomorphisms are continuous for discrete $\Q$. In higher
+quotients the coordinates on earlier blocks are unchanged. In
+particular, on $B=\bigcup_i B_i$,
+\[
+                   \lambda_b(b')=\mathbf 1_{\{b=b'\}} .
+\]
+In each fixed finite stretch of blocks only finitely many
+$\lambda_b(x)$ are nonzero, locally uniformly in $x$, since all these
+coordinates factor through one discrete quotient. A block may itself
+be infinite.
+
+\begin{lemma}\label{lem:rows}
+For a real Banach space $V$, evaluation on $B$ identifies
+$\Hom_{\rm cts}(P,V)$ with the arrays $(v_b)_{b\in B}$ which vanish
+on $B_i$ for all sufficiently large $i$. The homomorphism for such an
+array is $x\mapsto\sum_b\lambda_b(x)v_b$.
+\end{lemma}
+\begin{proof}
+A continuous homomorphism takes some $U_i$ into the unit ball, so it
+vanishes on $U_i$ by taking integer multiples. It therefore factors
+through $P/U_i$, and uniquely through the rational vector space $D_i$.
+Conversely the displayed sum, supported on the first $i$ blocks, is
+the evaluation of a linear map on $D_i$ and is continuous.
+\end{proof}
+
+There are infinitely many nonempty blocks exactly when $P$ contains
+a closed copy of $\Zseq$ \cite[Theorem 4.9]{DG}. We give the details
+needed for restriction. If $b_j\in B_{i_j}$ with $i_j$ strictly
+increasing, then
+\begin{equation}\label{eq:sub}
+             L((l_j)_j)=\sum_{j\ge1}l_j b_j
+\end{equation}
+is continuous by the open subgroup argument of
+Corollary~\ref{cor:discrete}. Its inverse on its image is the list
+of coordinates $\lambda_{b_j}$. The image is closed since it is a
+completely metrizable subgroup, hence comeager in its closure.
+Conversely, if the blocks are eventually empty, a continuous real
+homomorphism vanishes on a fixed $U_i$ by Lemma~\ref{lem:rows}.
+More intrinsically, each $U_j/U_{j+1}$ is torsion for $j\ge i$.
+On a closed copy $C$ of $\Zseq$ a continuous integer coordinate kills
+$C\cap U_k$ for some $k\ge i$. Since $(C\cap U_i)/(C\cap U_k)$ is
+torsion, it kills $C\cap U_i$. This holds for every coordinate,
+contradicting nondiscreteness of $C$.
+
+\section{The obstruction group}\label{sec:obs}
+
+Fix increasing continuous seminorms $p_n$ defining the topology of $E$.
+Write $V_n$ for the completion of $E/\ker p_n$ in the induced norm,
+$\pi_n:E\to V_n$ for the canonical map and $r_{nm}:V_m\to V_n$ for
+the contraction with $r_{nm}\pi_m=\pi_n$ when $n\le m$. We take
+$V_0=0$. The spaces
+\[
+                         I_n=\pi_n E\subset V_n
+\]
+are dense Borel linear subspaces. Indeed, the induced maps from the
+Polish spaces $E/\ker p_n$ with their quotient topologies are
+continuous injections. We always use this Polish topology on $I_n$
+when speaking of a Polish group in its own right. In particular we
+may lift Borelly from $I_n$ to $E$. The diagonal identifies $E$ with
+the inverse limit of the $V_n$. For a compatible tuple $(v_n)$,
+approximate $v_n$ within $2^{-n}$ by $\pi_n e_n$. Then $(e_n)$ is
+Cauchy in each seminorm and its limit represents the tuple.
+
+For a sequence of vector spaces $(W_i)$ put
+\[
+ \mathcal T_i W_i=\left(\prod_{i\ge1}W_i\right)
+                      \bigg/\left(\bigoplus_{i\ge1}W_i\right).
+\]
+Thus two arrays represent the same element when they agree on all
+sufficiently late blocks. The quotients in the next theorem are
+algebraic. The test for membership will use the ranges $I_n$
+themselves, so we will need no Borel structure on the quotients.
+
+\begin{theorem}\label{th:group}
+With the above choices there is a linear isomorphism
+\begin{equation}\label{eq:group}
+ \HB(P,E)\ \simeq\
+     \varprojlim_{n\ge1}\ \mathcal T_i\bigl((V_n/I_n)^{B_i}\bigr).
+\end{equation}
+For a cocycle $c$, choose Borel primitives $\theta_n$ of $\pi_n c$.
+Its $n$th row is represented by the values
+$\theta_n(b)+I_n$ for $b\in B_i$. In particular, splitting is
+equivalent to
+\begin{equation}\label{eq:test}
+  \forall n\ \exists i_0\ \forall i\ge i_0\ \forall b\in B_i
+                         \quad\theta_n(b)\in I_n .
+\end{equation}
+The choice of $i_0$ may depend on $n$.
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{prop:banach} supplies the primitives.
+Changing $\theta_n$ adds a continuous homomorphism, so by
+Lemma~\ref{lem:rows} at most an initial stretch of blocks changes.
+Changing $c$ by an $E$-valued coboundary adds values in $I_n$.
+For $m\ge n$ the difference
+\[
+                     d_{nm}=\theta_n-r_{nm}\theta_m
+\]
+is a continuous homomorphism. This gives compatibility, even before
+reduction modulo $I_n$, on a tail depending on $n,m$. Linearity
+follows by taking linear combinations of primitives.
+
+\smallskip
+\noindent\textit{Vanishing of the rows.}
+Suppose \eqref{eq:test} holds. We need a single lift for each
+basis element that works eventually in every row. Put
+$\theta_0=0$. On the $i$th block choose the largest $m=m(i)\le i$
+including zero for which, throughout that block,
+\begin{equation}\label{eq:diag}
+         \theta_m(b)\in I_m,\qquad
+         \theta_n(b)=r_{nm}\theta_m(b)\quad(0\le n\le m).
+\end{equation}
+For each fixed $m$ the finitely many tests in \eqref{eq:diag} hold
+eventually, so $m(i)\to\infty$. Lift $\theta_{m(i)}(b)$ to $e_b\in E$.
+For each $n$ the values
+\[
+                        h_n(b)=\theta_n(b)-\pi_n e_b
+\]
+vanish on all sufficiently late blocks. Extend them by
+Lemma~\ref{lem:rows} to a continuous homomorphism $h_n$. The identity
+$h_n-r_{nm}h_m=d_{nm}$ holds on $B$ and hence on $P$, since both
+sides are continuous homomorphisms. Thus $\theta_n-h_n$ fit together
+to a Borel primitive in $E$. The converse follows by taking the
+projections of a single primitive.
+
+This procedure also proves the Borel assertions of
+Theorem~\ref{th:overview}. In a Borel family use
+Proposition~\ref{prop:banach} for all $n$ and apply the countable
+test \eqref{eq:test}. On its Borel solution set the maxima in
+\eqref{eq:diag}, the lifts and the sums defining $h_n$ are Borel in
+the parameters. The sums are pointwise finite. Passage to the inverse
+limit gives the claimed jointly Borel primitive.
+
+\smallskip
+\noindent\textit{Realizing an array.}
+For an element of the right side of \eqref{eq:group} choose a
+representative for each row, with values in $V_n/I_n$. Again take
+$m(i)\le i$ maximal so that row $m(i)$ projects to all earlier rows
+throughout $B_i$, now in the quotients. As before $m(i)\to\infty$.
+For $b\in B_i$ lift its value in that row to $v_b\in V_{m(i)}$.
+
+Choose positive $\epsilon_b$ with $\sum_{b\in B}\epsilon_b<\infty$.
+For each $b\in B_i$ there is a continuous map $a_b:V_{m(i)}\to E$
+with
+\begin{equation}\label{eq:approx}
+           a_b(0)=0,\qquad \|v-\pi_{m(i)}a_b(v)\|\le\epsilon_b .
+\end{equation}
+To construct it, take a locally finite partition of unity subordinate
+to balls of radius $\epsilon_b/2$ centered in $I_{m(i)}$. Average
+fixed lifts of the centers using the partition, then subtract the
+value at zero. Density is all that enters here.
+
+For $l_b(x)=\lambda_b(x)v_b$ set
+\begin{align}
+ c_v(x,y)=\sum_{b\in B}\big(&a_b(l_b(x+y))-a_b(l_b(x))\notag\\
+                            &\hspace{57pt}{}-a_b(l_b(y))\big).
+                                                        \label{eq:synth}
+\end{align}
+For each fixed $n$, the blocks with $m(i)<n$ are finite in number
+and their sums are locally finite. On the remaining blocks each
+term has $p_n$ at most $3\epsilon_b$ by linearity of $l_b$ and
+\eqref{eq:approx}. The sum is consequently a symmetric normalized
+cocycle, jointly continuous in $x,y$ and the entire product of the
+parameters $v_b$. A primitive of its $n$th projection is
+\begin{equation}\label{eq:synthprim}
+ \begin{split}
+ \theta^v_n(x)={}&-\sum_{i:\,m(i)<n}\sum_{b\in B_i}\pi_n a_b(l_b(x))\\
+ &+\sum_{i:\,m(i)\ge n}\sum_{b\in B_i}
+         \big(r_{n,m(i)}l_b(x)-\pi_n a_b(l_b(x))\big).
+ \end{split}
+\end{equation}
+The same estimates apply. At $b\in B_i$ with $m(i)\ge n$ the value
+modulo $I_n$ is precisely $r_{n,m(i)}v_b+I_n$. These recover the
+specified rows. This proves surjectivity.
+\end{proof}
+
+Each family in \eqref{eq:synth} is jointly continuous for
+\emph{fixed} choices of block heights $m(i)$ and approximations.
+The array of cosets need not have a continuous choice of lifts.
+The distinction will be useful in obtaining sharp complexity bounds.
+
+\subsection{When do all rows vanish?}
+
+\begin{lemma}\label{lem:quo}
+The space $E$ is a quojection if and only if
+\begin{equation}\label{eq:stab}
+        \text{for each }n\text{ there exists }m\ge n
+                          \text{ with } r_{nm}V_m=I_n .
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $E$ is an inverse limit with surjective Banach bonding maps, the
+projections onto those Banach spaces are surjective by successive
+lifting. For fixed $n$, $\pi_n$ factors through one such projection
+$q:E\to W$ by continuity (combine finitely many stages by moving to
+a later one). In turn $q$ factors continuously through $V_m$ for
+some $m\ge n$, since its norm is bounded by a constant times $p_m$.
+The composite $V_m\to W\to V_n$ agrees with $r_{nm}$ on the dense
+image of $E$, proving \eqref{eq:stab}.
+
+Conversely, under \eqref{eq:stab} the surjection
+$V_m/\ker r_{nm}\to I_n$ is a continuous bijection when $I_n$
+carries its quotient topology from $E$. Indeed its graph is closed
+by continuity of both maps to $V_n$. The closed graph and open
+mapping theorems make it an isomorphism of Fréchet spaces. Thus each
+$E/\ker p_n$ in the quotient topology is Banach up to isomorphism.
+These Banach spaces have surjective bonding maps. Their inverse limit
+recovers $E$, since compatibility in the $V_n$ already gives an
+element of $E$ and the quotient maps from $E$ are continuous.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:split}]
+If the blocks are eventually empty, the right side of
+\eqref{eq:group} vanishes. Under \eqref{eq:stab}, for every $n$
+some bonding map into the $n$th row is zero, again forcing the limit
+to vanish.
+
+Conversely choose $n$ witnessing failure of \eqref{eq:stab}, and
+select $b_j\in B_{i_j}$ as in \eqref{eq:sub}. For every $j\ge n$
+take $w_j\in V_j$ with $r_{nj}w_j\notin I_n$. In
+\eqref{eq:synth} use height $j$ on block $i_j$ and parameter
+$v_{b_j}=t_jw_j$, taking the other parameters zero and heights
+tending to infinity on the unused blocks. Use zero for $j<n$.
+The $n$th row of $c_t-c_u$ vanishes exactly when $t$ and $u$ are
+eventually equal, since $I_n$ is real linear. In that event all rows
+vanish. Furthermore the map to classes is linear by
+\eqref{eq:synthprim}. For positive distinct real numbers $a$, the
+sequences $(a^j)_j$ are linearly independent modulo finite support by
+the Vandermonde determinant on consecutive late indices. There are
+at most continuum many Borel maps between the spaces in question.
+
+Finally if a class is nonzero, some row $n$ fails
+\eqref{eq:test}. Choose one failing $b_j$ from each of infinitely
+many failing blocks. If the restriction by \eqref{eq:sub} split with
+primitive $f$, the map $\theta_n L-\pi_n f$ would be a continuous
+homomorphism on $\Zseq$ and would kill a tail product. Evaluating on
+the unit vectors gives the desired contradiction.
+\end{proof}
+
+\subsection{One continuous family for all families}\label{sec:universal}
+
+Fixed heights in \eqref{eq:synth} allow us to read off only certain
+arrays. What if the heights vary with the parameter? Even if $m(i)$
+tends to infinity at every point, the last block with $m(i)<n$ could
+move arbitrarily far out in every neighborhood. Moreover an integer
+height cannot vary continuously on a connected space. We address
+both issues by using a real cutoff at each level and distributing a
+block among several heights.
+
+\begin{theorem}\label{th:universal}
+For each $P,E$ there exist a Polish space $T_*$ and a jointly
+continuous family $C$ on $T_*$ with the following property. For every
+Borel family $c$ on $T$ there are Borel maps $u:T\to T_*$ and
+$f:T\times P\to E$ such that
+\begin{equation}\label{eq:normal}
+            c_t=C_{u(t)}+\delta f_t\qquad(t\in T).
+\end{equation}
+If the family is continuous, both maps can be taken continuous.
+\end{theorem}
+\begin{proof}
+Use one copy of each $b\in B_i$ at each height $0\le h\le i$.
+Fix approximations $a_{b,h}$ as in \eqref{eq:approx} with errors
+summable over all copies. Take parameters
+\[
+     s=(s_n)_{n\ge1}\in[0,\infty)^{\N},
+       \qquad v_{b,h}\in V_h\quad (b\in B_i,\ 0\le h\le i),
+\]
+subject to the conditions
+\begin{equation}\label{eq:cut}
+      i>s_n+1,\quad h<n,\quad b\in B_i
+                     \quad\Longrightarrow\quad v_{b,h}=0 .
+\end{equation}
+They define a closed subspace $T_*$ of a countable product of Polish
+spaces. In \eqref{eq:synth} sum over all copies, using
+$l_{b,h}(x)=\lambda_b(x)v_{b,h}$. Call the result $C_{s,v}$. For a
+fixed $n$, locally bound $s_n$ from above. Only a fixed finite
+stretch of blocks can then contribute at heights $h<n$, with locally
+finite sums in each block. All other terms have summable uniform
+bounds in $p_n$. This proves joint continuity of $C$ and, by the same
+argument, of the primitives $\theta_n^v$ defined by summing
+\eqref{eq:synthprim} over copies.
+
+We will choose primitives $\theta_n$ of $\pi_n c_t$ and cutoffs
+$n\le s_n(t)\le s_{n+1}(t)$ so that
+\begin{equation}\label{eq:sync}
+  \theta_n(t,b)=r_{nh}\theta_h(t,b)
+       \qquad(n\le h,\ i>s_h(t),\ b\in B_i).
+\end{equation}
+Use $\theta_0=0$. For Borel families this is immediate from eventual
+compatibility. For each $h\ge1$ take the least admissible integer bound,
+then take successive maxima with $h$ included.
+
+For continuous families we give the details. At each level $n$
+there is an open cover of $T$ on each member of which the series
+\eqref{eq:double} works on a fixed $U_j$. The extension procedure
+of Proposition~\ref{prop:banach} gives a jointly continuous primitive
+on this member times $P$, since on each open coset the formula uses
+finitely many continuous operations. Average the primitives by a
+locally finite partition of unity with supports subordinate to the
+cover. This gives a global jointly continuous primitive $\theta_n$.
+Near any given parameter it agrees on a sufficiently small common
+subgroup with the series itself. Indeed only finitely many supports
+meet a suitable neighborhood and the formulas on a smaller subgroup
+are identical.
+
+For fixed $h$, apply this observation to the first $h$ levels
+simultaneously. We obtain an open cover, with an integer $j$ on
+each member such that \eqref{eq:sync} holds there whenever $i>j$,
+by termwise projection on $U_j$. Average these integers by a
+subordinate locally finite partition of unity. If $i$ exceeds the
+average it exceeds at least one active bound, which suffices.
+Taking successive maxima as before gives continuous $s_h$.
+
+Put $w_{i,0}=1$ and $w_{i,h}=\min\{1,\max\{0,i-s_h\}\}$ for $h\ge1$.
+Thus $w_{i,h}$ decreases to $w_{i,i+1}=0$. Set
+\[
+        v_{b,h}=(w_{i,h}-w_{i,h+1})\theta_h(t,b)
+                  \qquad (b\in B_i,\ 0\le h\le i).
+\]
+For $n\ge1$, if $i>s_n+1$, then $w_{i,n}=1$ and all coefficients below $n$
+vanish. A positive coefficient at $h\ge n$ implies $i>s_h$,
+so \eqref{eq:sync} gives
+\[
+      \sum_{h=n}^i r_{nh}v_{b,h}
+                =\sum_{h=n}^i(w_{i,h}-w_{i,h+1})\theta_n(t,b)
+                =\theta_n(t,b).
+\]
+This proves \eqref{eq:cut} and the required matching on the tail.
+Take $u(t)=(s,v)$. For $g_n=\theta_n-\theta_n^v$ and
+$e_b=\sum_{h=0}^i a_{b,h}(v_{b,h})$, formula \eqref{eq:synthprim}
+gives $g_n(t,b)=\pi_n e_b$ whenever $i>s_n+1$. Subtract from
+$g_n(t,x)$ the homomorphism with values $g_n(t,b)-\pi_n e_b$ at
+$b$. The corrected functions fit together as in the proof of
+Theorem~\ref{th:group}, giving $f$ in \eqref{eq:normal}. All
+choices are Borel. In the continuous case the correction sums are
+locally finite by the local bounds on $s_n$, hence $f$ too is
+jointly continuous.
+\end{proof}
+
+There is also a simplification on the side of the base group. For a
+countable set $J$, write $\Q^{(J)}$ for the discrete rational vector
+space of finitely supported functions on $J$.
+
+\begin{corollary}\label{cor:models}
+Assume $P$ contains a closed copy of $\Zseq$. For the calculation
+of $\HB(P,E)$ we may replace $P$ by one of the two groups
+\[
+                   \Q^{\N},\qquad
+                   \big(\Q^{(\N)}\big)^{\N}.
+\]
+Use the first if some open subgroup $U$ of $P$ has the property that
+$\Q\otimes(U/W)$ is finite dimensional for every open subgroup
+$W\subseteq U$. Otherwise use the second. In each case an isomorphism
+is induced by pullback along a continuous homomorphism from $P$ to
+the indicated group. Its inverse on classes can be implemented on
+Borel families by Borel maps to the parameters of Theorem~\ref{th:universal}.
+\end{corollary}
+\begin{proof}
+First use the homomorphism
+$P\to\prod_i\Q^{(B_i)}$ given by the $\lambda_b$. Each element of
+$B_i$ goes to the corresponding unit vector. Pullback is thus the
+identity on the arrays of \eqref{eq:group}. The construction of $u$
+above, applied to the same arrays in the target coordinates, gives
+a Borel implementation in the other direction.
+
+If $U$ exists, take $U_j\subseteq U$. Then all $B_i$ for $i>j$
+are finite, since $\Q\otimes(U_{i-1}/U_i)$ embeds in
+$\Q\otimes(U/U_i)$. Conversely if these blocks are finite for $i>j$,
+take $U=U_j$ and for each $W$ choose $U_k\subseteq W$. The space
+$\Q\otimes(U_j/W)$ is a quotient of the finite-dimensional space
+$\Q\otimes(U_j/U_k)$. Discarding the first $j$ blocks induces an
+isomorphism on the tails. The product of the remaining finite blocks
+is topologically isomorphic to $\Q^{\N}$, since there are infinitely
+many basis elements. In the other case group consecutive finite
+stretches of blocks, ending each stretch at an infinite block.
+Every resulting factor has countably infinite dimension. These
+regroupings preserve the tail condition in both directions.
+\end{proof}
+
+\section{Separating two levels}\label{sec:rank}
+
+The complexity of a single test $\theta_n(b)\in I_n$ can be
+misleading. A higher completion supplies information on a tail of the
+same blocks. If $r_{nm}V_m=I_n$, for example, we can discard row $n$
+however complicated $I_n$ is. There is also a relative saving. Once
+row $a$ has passed, it suffices to distinguish good entries in a
+later row $b$ from bad ones which pass row $a$. We make both
+allowances in one definition.
+
+Use the boldface hierarchy starting with the open sets $\Sig1$.
+For $\xi>1$ the class $\Sig\xi$ consists of countable unions of sets
+in $\Pie\eta$ for $\eta<\xi$, and $\Pie\xi$ is its dual.
+Write $\Dif\xi$ for differences of two $\Pie\xi$ sets, equivalently
+intersections of a $\Pie\xi$ set and a $\Sig\xi$ set. The dual of a
+class consists of complements of its members. Exactness means
+membership in the class and nonmembership in its dual. Completeness
+means membership and continuous reducibility of every set in the
+class on Baire space $\infseq$. Potential membership of a relation
+means membership after giving the underlying space a Polish topology
+with the same Borel sets.
+
+For $0\le a\le m$ put
+\[
+               L_a^m=r_{am}^{-1}(I_a)=I_m+\ker r_{am}.
+\]
+The equality follows by lifting the image at level $a$ to $E$ and
+subtracting its projection at level $m$. In particular $L_0^m=V_m$
+and $L_m^m=I_m$. For $0\le a<b$, let $\beta(a,b)$ be the least
+countable ordinal $\eta\ge1$ such that for some $m\ge b$ a set
+$S\in\Pie\eta(V_m)$ satisfies
+\begin{equation}\label{eq:separator}
+                 I_m\subseteq S,\qquad
+                 S\cap L_a^m\subseteq L_b^m .
+\end{equation}
+Such sets exist since $I_b$ is Borel. A witness pulls back to every
+higher completion. Increasing $a$ weakens the test and increasing $b$
+strengthens it. Put
+\[
+                       \alpha=\sup_{b\ge1}\beta(0,b).
+\]
+If $E$ is not a quojection, $\alpha\ge3$. Indeed, for $b$ witnessing
+failure of \eqref{eq:stab}, each $L_b^m$ is a proper subgroup.
+A $G_\delta$ containing the dense $I_m$ is comeager and cannot lie
+in a proper subgroup.
+
+\begin{theorem}\label{th:ranks}
+Assume the equivalent conditions of Theorem~\ref{th:split}.
+If no $\beta(0,b)$ equals $\alpha$, then $\Gam_E=\Pie\alpha$.
+Otherwise use the following mutually exclusive rules.
+\begin{enumerate}
+\item If there exists $a$ such that $\beta(a,b)+1<\alpha$ for all
+$b>a$, then $\Gam_E=\Sig{\alpha+1}$.
+\item If for every $a$ there exists $b>a$ with $\beta(a,b)=\alpha$,
+then $\Gam_E=\Pie{\alpha+2}$.
+\item In the remaining case $\Gam_E=\Dif{\alpha+1}$.
+\end{enumerate}
+In case (3) we have $\alpha=\kappa+1$ for some $\kappa\ge2$.
+There exists $a$ with $\beta(a,b)\le\kappa$ for all $b>a$, and for
+every $a$ there exists $b>a$ with $\beta(a,b)\ge\kappa$.
+\end{theorem}
+
+The last description follows by negating the first two conditions.
+If $\alpha$ is a limit and the second condition fails, the first
+holds. The resulting class is independent of the chosen seminorms, since
+the bounds below are sharp for the intrinsic splitting problem.
+
+\subsection{Upper bounds}
+
+For a single cocycle let $R_b$ mean that row $b$ passes
+\eqref{eq:test}, with $R_0$ always true. For each $a<b$ fix an
+optimal witness $m,S$ in \eqref{eq:separator}. Write $C_{ab}$ for
+the condition
+\[
+                 \exists k\ \forall i\ge k\ \forall u\in B_i
+                                  \quad \theta_m(u)\in S .
+\]
+Changing the primitive leaves $C_{ab}$ unchanged by
+Lemma~\ref{lem:rows}. Compatibility of the rows gives
+\begin{equation}\label{eq:bridge}
+          R_m\ \Longrightarrow\ C_{ab},\qquad
+          R_a\ \&\ C_{ab}\ \Longrightarrow\ R_b .
+\end{equation}
+For each fixed $a\ge1$, splitting is therefore equivalent to
+\begin{equation}\label{eq:decomp}
+                     C_{0a}\ \cap\ \bigcap_{b>a} C_{ab}.
+\end{equation}
+For $a=0$ omit $C_{0a}$. For sufficiency first obtain $R_a$ from
+\eqref{eq:bridge}, then all higher $R_b$ and hence the lower ones.
+
+In a continuous family $C_{ab}$ is $\Sig{\beta(a,b)+1}$.
+Indeed locally in the parameter the series \eqref{eq:double} gives a
+jointly continuous primitive on $U_j$ for some fixed $j$. For each
+parameter the difference from $\theta_m$ on $U_j$ is a continuous
+homomorphism to $V_m$ and vanishes on some $U_l$. The index $l$ need
+not be uniform. We can thus test $C_{ab}$ locally using the series on
+all blocks $i>j$. This gives a countable union of countable
+intersections of $\Pie{\beta(a,b)}$ sets. A countable open cover
+suffices and the same class works globally. Apply this argument to
+the difference family on the square of the parameter space for
+the equivalence relation.
+
+For a Borel family, refine the parameter topology to make the
+countably many Borel maps $t\mapsto\theta_n(t,u)$, $u\in B$, continuous
+\cite[Section 13]{Kechris}. Their differences are continuous on the
+refined product. This gives the same bounds for $C_{ab}$ and its
+two-parameter version.
+
+If the supremum is unattained, use $a=0$ in \eqref{eq:decomp}. All
+additive indices there are strictly below the limit $\alpha$.
+A countable intersection of these conditions belongs to
+$\Pie\alpha$ by definition. In case (1), the intersection over $b>a$ belongs to $\Pie\alpha$,
+leaving one $\Sig{\alpha+1}$ condition. In case (2), take $a=0$ and
+intersect $\Sig{\alpha+1}$ conditions. In case (3), choose $a$ as
+in the last assertion of the theorem. The intersection over $b>a$
+is $\Pie{\alpha+1}$, while $C_{0a}$ is $\Sig{\alpha+1}$. These are
+the claimed upper bounds.
+
+\subsection{One family containing the lower bounds}
+
+Choose $b_j\in B_{i_j}$ as in \eqref{eq:sub}. Let
+\[
+          X=\prod_{j\ge1}V_j,\qquad
+          H=\{x\in X:\forall n\ge1\ \tail j\ge n\quad x_j\in L_n^j\},
+\]
+where $\tail$ means for all sufficiently large indices. This is a
+Borel subgroup. In \eqref{eq:synth} put $m(i_j)=j$ and $v_{b_j}=x_j$,
+setting all other parameters to zero and taking heights tending to
+infinity on the unused blocks. By \eqref{eq:synthprim} this one
+continuous family satisfies
+\begin{equation}\label{eq:coset}
+         c_x\text{ splits}\iff x\in H,\qquad
+         [c_x]=[c_y]\iff x-y\in H .
+\end{equation}
+Indeed its $n$th row at block $i_j$, $j\ge n$, has just the possible
+entry $r_{nj}x_j+I_n$. We will prove completeness of $H$ directly.
+
+\begin{lemma}\label{lem:game}
+Suppose $a<b\le j$ and $1\le\eta<\beta(a,b)$. For every
+$D\in\Sig\eta(\infseq)$ there is a continuous $f:\infseq\to V_j$
+such that
+\[
+            f(D)\subseteq I_j,\qquad
+            f(\infseq\setminus D)\subseteq L_a^j\setminus L_b^j .
+\]
+\end{lemma}
+\begin{proof}
+Choose a continuous open surjection $p:\infseq\to V_j$. For example,
+cover the space by countably many nonempty open sets of diameter
+less than one. Recursively cover each open set by countably many
+open sets with closures inside it and diameters at most half the
+preceding bound. Repeat sets when necessary. Branches give points
+by completeness and cylinders map onto the corresponding open sets.
+
+The inverse images of $I_j$ and $L_a^j\setminus L_b^j$ still have
+no $\Pie\eta$ separator. To see this, for $C\in\Pie\eta(\infseq)$
+the set of $v$ such that $C$ is comeager in the fiber $p^{-1}(v)$
+belongs to $\Pie\eta(V_j)$. Indeed, for open $O$ consider
+nonmeagerness of a $\Sig\eta$ set $A$ in $O\cap p^{-1}(v)$.
+For open $A$ this means $v\in p(A\cap O)$. At higher levels write
+$A$ as a countable union of multiplicative sets of lower ranks.
+One of them must be comeager in a nonempty relatively open piece
+of the fiber inside $O$. This is a countable union over the summands
+and basic open $W\subset O$ of the conditions $v\in p(W)$ and
+meagerness of the complementary set in $W\cap p^{-1}(v)$. By
+induction it is $\Sig\eta$. Taking complements gives the assertion.
+A separator upstairs would therefore descend along the nonempty
+Baire fibers.
+
+Play the Borel game in which I and II alternately write one natural
+number, forming $x$ and $y$ respectively. Player II wins if $p(y)$
+belongs to the required side for $x$. A winning strategy for I would
+give a continuous $x=g(y)$ with $g^{-1}(\infseq\setminus D)$ a
+$\Pie\eta$ separator upstairs. Thus II wins by Borel determinacy
+\cite{Martin}. Reading II's output and composing with $p$ gives $f$.
+\end{proof}
+
+\begin{lemma}\label{lem:liminf}
+Let $\kappa\ge1$ be countable. Every
+$D\in\Sig{\kappa+1}(\infseq)$ can be written as
+\[
+                    x\in D\iff \tail i\quad x\in D_i ,
+\]
+where each $D_i$ is in $\Sig{\eta_i}$ for some $\eta_i<\kappa$
+when $\kappa>1$. For $\kappa=1$ use clopen $D_i$.
+\end{lemma}
+\begin{proof}
+Every $\Sig\kappa$ set on Baire space is a disjoint countable union
+of $\Pie\eta$ pieces of ranks $\eta<\kappa$, using clopen pieces for
+open sets. For the inductive step write the given set as
+$\bigcup_n P_n$ with $P_n$ of lower multiplicative ranks. At step $n$
+let $\eta<\kappa$ be the maximum of the ranks through $n$. Disjointly
+decompose the $\Sig\eta$ set $\bigcap_{i<n}P_i^c$ by induction and
+intersect the resulting pieces with $P_n$. The intersections are
+$\Pie\eta$.
+
+Write $D^c=\bigcap_n A_n$ with the $A_n$ decreasing and in
+$\Sig\kappa$. Disjointly decompose each $A_n$ as above, padding with
+empty pieces. Enumerate the pieces from all rows once each, retaining
+their row indices even if two pieces coincide. A point of $D^c$
+belongs to exactly one piece in every row. A point of $D$ belongs
+to at most one piece in each of finitely many rows. The complements
+of the enumerated pieces give $D_i$.
+\end{proof}
+
+\begin{corollary}\label{cor:channel}
+Fix $a<b$ and $2\le\kappa\le\beta(a,b)$. On any infinite set
+$J\subseteq\{b,b+1,\ldots\}$ of coordinates, a test
+$D\in\Sig{\kappa+1}(\infseq)$ can be encoded by continuous maps
+$f_j:\infseq\to L_a^j\subset V_j$ (with the subspace topology)
+such that
+\begin{align*}
+  x\in D &\ \Longrightarrow\ f_j(x)\in I_j
+                \quad\text{for all but finitely many }j\in J,\\
+  x\notin D &\ \Longrightarrow\ f_j(x)\notin L_b^j
+                \quad\text{for infinitely many }j\in J.
+\end{align*}
+\end{corollary}
+\begin{proof}
+Put the tests $D_i$ from Lemma~\ref{lem:liminf} on $J$ in order
+and use Lemma~\ref{lem:game} separately on each coordinate.
+\end{proof}
+
+\begin{proof}[Lower bounds in Theorem~\ref{th:ranks}]
+All reductions are from Baire space. Assign zero to coordinates not
+used in the construction. Whenever countably many infinite sets of
+coordinates are needed, take disjoint infinite sets first and
+discard the finite initial segments below the required bounds.
+The coordinate maps together give a continuous map into $X$.
+
+If the supremum is unattained, write a $\Pie\alpha$ test as
+$\bigcap_l D_l$ with $D_l\in\Sig{\eta_l}$ and $\eta_l<\alpha$.
+Choose $b_l$ so that $\eta_l<\beta(0,b_l)$. On every coordinate
+$j$ of the $l$th infinite set encode the \emph{same} test $D_l$
+by Lemma~\ref{lem:game} for $(0,b_l)$. Success on all tests puts
+every entry in $I_j$. Failure of test $l$ violates row $b_l$
+infinitely often. Repeating a single test here avoids any
+interference between finite exceptional sets from different rows.
+
+In case (1) choose $b$ with $\beta(0,b)=\alpha$ and apply
+Corollary~\ref{cor:channel} once to $(0,b)$ with $\kappa=\alpha$.
+This reduces every $\Sig{\alpha+1}$ set to $H$.
+
+In case (2) write a $\Pie{\alpha+2}$ set as $\bigcap_l D_l$
+with $D_l\in\Sig{\alpha+1}$. Choose $b_l>l$ with
+$\beta(l,b_l)=\alpha$. Use Corollary~\ref{cor:channel} with
+$(l,b_l)$ for the $l$th test. A failure again violates row $b_l$.
+For success fix a row $n$. All coordinates used for tests with
+$l\ge n$ already lie in $L_l^j\subseteq L_n^j$, even during their
+exceptional initial segments. Only finitely many tests have $l<n$,
+each with finitely many exceptions. This is the role of the
+relative requirement in \eqref{eq:separator}.
+
+In case (3) write a $\Dif{\alpha+1}$ set as $D\cap\bigcap_l D_l$
+where $D\in\Sig{\alpha+1}$ and $D_l\in\Sig\alpha$. Reserve one
+infinite set for $D$, encoded as in case (1). On the others use the
+construction of case (2) with $\kappa=\alpha-1$ in the sense of
+the predecessor of $\alpha$, and $\beta(l,b_l)\ge\kappa$.
+The same row argument proves equivalence to membership in $H$.
+
+This proves completeness. Each of the classes used here is
+nonselfdual on Baire space by universality and diagonalization.
+For the difference class take the difference of two universal
+multiplicative sets with independent parameter coordinates.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{th:overview}]
+The upper bounds and \eqref{eq:coset} leave only potential exactness.
+We use the coset argument of Lupini \cite[Proposition 3.1]{Lupini},
+which applies to arbitrary Borel subgroups. We recall the argument
+to include the dual of the difference class.
+
+Suppose a topology witnessing potential membership in a given class
+is fixed. On a comeager $G_\delta$ subset $C\subset X$ the identity
+from the original topology to that topology is continuous. On $C^2$
+the relation therefore agrees with the restriction of a set $A$
+of the stated class in $X^2$, by relativization of Borel classes.
+For every fixed $x$, the pairs $(x+g,g)$ lie in $C^2$ for comeager
+many $g\in X$. Consequently
+\[
+ x\in H \iff \{g:(x+g,g)\in A\}\text{ is comeager}
+        \iff \{g:(x+g,g)\in A\}\text{ is nonmeager}.
+\]
+For a multiplicative class use the first test and for an additive
+class the second. They preserve the respective classes by the
+fiber argument of Lemma~\ref{lem:game} applied to a projection.
+If $A=A_1\cap A_2$ with $A_1$ multiplicative and $A_2$ additive,
+use comeagerness for $A_1$ and nonmeagerness for $A_2$. Together
+they imply nonmeagerness for $A$, while membership in $H$ implies
+both. For the dual difference class apply this argument to the
+complementary relation and $X\setminus H$. Thus any improvement
+to the dual class would put $H$ in that class, a contradiction.
+\end{proof}
+
+\section{The possible classes}\label{sec:possible}
+
+We now vary the coefficient space. The two-level test has a small
+gap at its bottom. A row of rank three followed by tests of rank
+two might appear to give a difference of two multiplicative sets
+of rank four. In fact we can move the first row farther out and
+make all the later tests closed.
+
+\begin{theorem}\label{th:list}
+Fix $P$ containing a closed copy of $\Zseq$. As $E$ ranges over the
+nonquojections, the exact classes $\Gam_E$ are precisely
+\begin{align*}
+ &\Pie\lambda &&(\lambda\text{ a nonzero countable limit}),\\
+ &\Sig{\alpha+1},\quad \Pie{\alpha+2}
+             &&(\alpha\in\mathcal A),\\
+ &\Dif{\alpha+1}
+             &&(\alpha\in\mathcal A\text{ a successor},\ \alpha\ge4),
+\end{align*}
+where $\mathcal A$ consists of all countable ordinals at least three
+except $\lambda+1$ for nonzero limits $\lambda$.
+\end{theorem}
+
+\subsection{Two restrictions on the separation ranks}
+We recall the properties of the Solecki subgroups that we need
+\cite[Section 4, Lemma 5.2 and Theorem 5.4]{Lupini}.
+Let $H$ be a subgroup of a Polish abelian group $V$, with a Polish
+group topology making the inclusion continuous. Write
+$S_\xi=s_\xi^H(V)$ for the Solecki subgroups. Each has a Polish
+group topology in which $H$ is dense and the inclusion in $V$ is
+continuous. We have $S_0=\overline H$. At a nonzero countable limit
+$\lambda$, $S_\lambda=\bigcap_{\xi<\lambda} S_\xi$ belongs to
+$\Pie\lambda(V)$, since $S_\xi$ belongs to $\Pie{1+\xi+1}(V)$.
+At zero in $S_1$ a neighborhood base is given by
+\[
+                  \overline{U}^{\,V}\cap S_1
+            \quad(U\text{ a neighborhood of zero in }H).
+\]
+
+In particular, if $H\subseteq A\subseteq L$ with $L$ a subgroup
+of $V$ and $A\in\Pie{1+\xi+1}(V)$, then
+\begin{equation}\label{eq:force}
+                              S_\xi\subseteq L .
+\end{equation}
+Indeed, the set of $x\in S_\xi$ such that $x+h\in A$ for comeager
+many $h\in H$ is $G_\delta$ in $S_\xi$ by the category transform
+in \cite[Lemma 5.2]{Lupini}. It contains $H$ and lies in $L$.
+Two translates of a dense $G_\delta$ in $S_\xi$ meet, proving
+\eqref{eq:force}.
+
+It follows that $\beta(0,b)$ is never $\lambda+1$ at a nonzero
+limit. Given a separator of that rank in $V_m$, use
+\eqref{eq:force} for $H=I_m$, $L=L_b^m$ and $\xi=\lambda$.
+Since $1+\lambda=\lambda$, the group $S_\lambda$ is already a
+separator of rank $\lambda$. Thus the same exclusion holds for
+$\alpha$, since a successor supremum is attained.
+
+\begin{lemma}\label{lem:gap}
+Suppose $\alpha=3$ and for some $a\ge1$ we have
+$\beta(a,b)\le2$ for all $b>a$. There is $k\ge a$ such that
+$\beta(k,b)=1$ for every $b>k$.
+\end{lemma}
+\begin{proof}
+Fix $k\ge a$ witnessing $\beta(0,a)\le3$. Apply \eqref{eq:force}
+with $\xi=1$ to obtain
+\[
+                     S=s^{I_k}_1(V_k)\subseteq L_a^k .
+\]
+This choice of $k$ works for all later levels. Fix $b>k$ and take
+$m\ge b$ witnessing $\beta(a,b)\le2$. Set
+\[
+               K=\overline{\pi_m(\ker\pi_a)}^{\,V_m}.
+\]
+Then $K\subseteq\ker r_{am}$. The $G_\delta$ separator at level
+$m$ meets $K$ in a dense $G_\delta$ contained in $L_b^m$. Hence
+$K\subseteq L_b^m$.
+
+For $x\in S$ choose $e\in E$ with $\pi_a e=r_{ak}x$ and define
+\[
+                      F(x)=\pi_m e+K\in V_m/K .
+\]
+The ambiguity in $e$ disappears modulo $K$. This homomorphism is
+Borel, by Borel lifting from $I_a$, and therefore continuous for
+the Polish topology on $S$. By the neighborhood description above
+there exist $t\ge m$ and $\epsilon>0$ such that
+\[
+         \|F(x)\|\le1\quad
+         \left(x\in S\cap
+             \overline{\pi_k\{e:p_t(e)<\epsilon\}}^{\,V_k}\right).
+\]
+
+Write $u=r_{kt}$ and $v:V_t\to V_m/K$ for $r_{mt}$ followed
+by the quotient map. We claim $\ker u\subseteq\ker v$.
+If $z\in\ker u$ and $w\in I_t$ satisfies $\|w-z\|<\epsilon$, then
+$u w=u(w-z)$ lies in the displayed closure by density of $I_t$
+in $V_t$. Also $u w\in I_k$ and $v w=F(u w)$. Thus $\|v w\|\le1$.
+Letting $w$ tend to $z$ gives $\|v z\|\le1$ for every $z\in\ker u$.
+Linearity forces $v$ to vanish on this kernel.
+
+As $K\subseteq L_b^m$, we get
+$L_k^t=I_t+\ker r_{kt}\subseteq L_b^t$. The whole space $V_t$
+is now a closed separator for $(k,b)$.
+\end{proof}
+
+Thus when $\alpha=3$ only cases (1) and (2) of
+Theorem~\ref{th:ranks} can occur. Together with the exclusion at
+limit successors this proves necessity in Theorem~\ref{th:list}.
+We turn to the realizations.
+
+\subsection{A range and a functional on it}\label{sec:codes}
+
+Dense Banach operator ranges of prescribed multiplicative class are
+known. See \cite[Theorem 1.4 and Corollary 13.10]{Lupini} and the
+references there. For the difference classes just above a limit
+we will need more control. We want to code one bit continuously
+\emph{inside} a range, using a functional which reads the bit in
+the stronger topology. The same construction supplies the other
+examples.
+
+For Banach spaces $A_n$ let $c_0(A_n)$ denote the Banach space of
+sequences $x_n\in A_n$ with $\|x_n\|\to0$, in the supremum norm.
+Borel ranks on a subspace of a Banach space will always refer to the
+inherited topology unless otherwise specified.
+
+\begin{lemma}\label{lem:code}
+For every countable ordinal $\rho$ there are separable Banach spaces
+$X_\rho\subseteq Y_\rho$ with dense contractive inclusion and a
+contractive linear functional $\phi_\rho$ on $X_\rho$ with the
+following properties.
+\begin{enumerate}
+\item On $X_\rho$ in the topology inherited from $Y_\rho$, inverse
+images of open sets under $\phi_\rho$ are $\Sig{\rho+1}$.
+Closed norm balls about zero for the stronger norm are
+$\Pie{\rho+1}$ in the same relative topology.
+\item For every $D\subseteq\infseq$ of class $\Sig\rho$ or $\Pie\rho$
+(clopen for $\rho=0$), there is a continuous $f:\infseq\to Y_\rho$
+taking values in the closed unit ball of $X_\rho$ with
+$\phi_\rho f=\mathbf 1_D$.
+\item For $\rho>0$ the range $X_\rho$ is $\Pie{\rho+2}$-complete
+in $Y_\rho$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Start with $X_0=Y_0=\R$ and $\phi_0=\id$. Given $\rho>0$, use
+$\rho_n=\sigma$ for all $n$ if $\rho=\sigma+1$, and a nondecreasing
+cofinal sequence $\rho_n<\rho$ otherwise. Take $n\ge1$ and put
+\[
+       Y_\rho=c_0(Y_{\rho_n}),\qquad
+       \chi_n(x)=2^n\phi_{\rho_n}(x_n).
+\]
+The latter is defined when $x_n\in X_{\rho_n}$. Set
+\begin{align*}
+ X_\rho&=\{x\in c_0(X_{\rho_n}):(\chi_n(x))_n\text{ converges}\},\\
+ \|x\|_{X_\rho}
+       &=\max\{\sup_n\|x_n\|_{X_{\rho_n}},\ \sup_n|\chi_n(x)|\},
+          \qquad \phi_\rho(x)=\lim_n\chi_n(x).
+\end{align*}
+The graph of $x\mapsto(\chi_n(x))_n$ is closed in the product of
+$c_0(X_{\rho_n})$ and the space of convergent real sequences.
+This proves completeness and separability. Finitely supported
+sequences with entries in $X_{\rho_n}$ give density in $Y_\rho$,
+and the two contractions follow from the norm.
+
+For the rank estimates first impose $x_n\in X_{\rho_n}$ at every
+coordinate. This gives a $\Pie{\rho+1}$ set by induction, since
+$\rho_n+2\le\rho+1$. On this set the conditions
+\[
+      \|x_n\|_{X_{\rho_n}}\le d,\qquad
+      |\chi_n(x)-\chi_m(x)|\le d,\qquad |\chi_n(x)|\le d
+\]
+are relatively $\Pie\rho$ for fixed $n,m,d$. In the middle
+condition this follows by taking a countable base of rectangles
+in the complement of the closed strip. Requiring the first two
+conditions for every $d=1/k$ and all sufficiently large $n,m$
+gives a relative $\Pie{\rho+2}$ set. This proves the absolute
+upper bound. The first and third conditions give the norm ball
+bound. For an open set $U\subseteq\R$, the limit belongs to $U$
+exactly when some closed interval with rational endpoints contained
+in $U$ contains $\chi_n(x)$ eventually. This proves (1).
+
+For (2), a $\Sig\rho$ set is an increasing union of sets $D_n$ of
+multiplicative ranks at most $\rho_n$, interpreting rank zero as
+clopen. For $\rho=1$ exhaust an open set by finite unions of basic
+cylinders. Otherwise schedule the terms in a defining union at
+indices with sufficiently large $\rho_n$ and take finite partial
+unions. For a $\Pie\rho$ set take complements. In both cases
+$\mathbf 1_{D_n}\to\mathbf 1_D$. Use the earlier unit ball codes
+$f_n$ and set
+\[
+                            f(x)_n=2^{-n}f_n(x).
+\]
+This is continuous into $Y_\rho$ by uniform decay of the tails.
+Its stronger coordinate norms tend to zero, and the amplified
+readings are the prescribed bits. This proves (2).
+
+Finally write a $\Pie{\rho+2}$ set as $\bigcap_{j\ge1}D_j$ with
+$D_j\in\Sig{\rho+1}$. By Lemma~\ref{lem:liminf}, membership in
+$D_j$ means passing all but finitely many tests in a sequence
+indexed by $i\ge1$, each of additive rank below $\rho$ or clopen.
+Assign each pair $(j,i)$ a distinct index $n$ with $\rho_n$ large
+enough to code failure of that test by (2) at stage $\rho_n$.
+Leave infinitely many indices unused. If $g_{ji}$ is this code, use
+\[
+                   x_n=2^{-n-j}g_{ji}
+\]
+as a function of the input, and use zero at unused indices. Again
+the map into $Y_\rho$ is continuous and the stronger coordinate
+norms tend to zero. The amplified readings are zero except for a
+value $2^{-j}$ at each failure in row $j$. They converge exactly
+when there are finitely many failures in every row. Indeed the
+unused indices force the limit to be zero, and for any positive
+threshold only finitely many rows can reach it. This proves (3).
+\end{proof}
+
+\subsection{Exposing one coordinate at a time}\label{sec:examples}
+
+We begin with an example from the introduction. In the Hilbert
+completions of $s$ the bonding maps are injective. Thus $L_b^m=I_m$
+for every $1\le b\le m$. The set $I_m=s$ is $\Pie3$ in $V_m$,
+since for every $l>m$ we require some integer bound on all finite
+partial sums of the series defining $\|u\|_l^2$. It is a dense
+proper subgroup by the vectors $w_m$ of Section~\ref{sec:start}.
+Hence $\beta(0,b)=3$ and $\beta(a,b)=1$ when $a\ge1$.
+Theorem~\ref{th:ranks} gives $\Sig4$.
+
+We use this simple pattern at every $\alpha\in\mathcal A$.
+For $\alpha=\rho+2$ take $(X^i,Y^i)=(X_\rho,Y_\rho)$ for every
+$i\ge1$. For $\alpha$ a limit choose positive $\rho_i$ with
+$\rho_i+2<\alpha$ increasing to $\alpha$, and take
+$(X^i,Y^i)=(X_{\rho_i},Y_{\rho_i})$. Let
+\[
+             E_\alpha=\{x\in c_0(Y^i):x_i\in X^i
+                                         \text{ for every }i\}.
+\]
+Use the ambient norm and the individual norms $\|x_i\|_{X^i}$.
+This gives a separable Fréchet space by the closed graph of the
+coordinate identifications in $c_0(Y^i)\times\prod_i X^i$.
+At step $m\ge1$ take the maximum of the ambient norm and the first
+$m$ stronger norms. Then
+\[
+                V_m=\prod_{i\le m}X^i\times c_0(Y^i:i>m)
+\]
+with the maximum norm, by density of the finite arrays. Again the
+bonds are injective. The range $I_m$ has least multiplicative rank
+$\alpha$. Indeed membership imposes all the remaining range tests,
+and each separate test reduces to membership by setting the other
+coordinates to zero. Lemma~\ref{lem:code} and strictness of the
+Borel hierarchy give the lower bound even after any finite initial
+segment has been discarded. Consequently
+\begin{equation}\label{eq:one}
+         \beta(0,b)=\alpha,\qquad
+         \beta(a,b)=1\quad(1\le a<b).
+\end{equation}
+This realizes $\Sig{\alpha+1}$.
+
+For a countable product $\prod_{q\ge1} E_{\alpha_q}$ use at step
+$m$ the first $m$ factors, each at its own step $m$. Then
+\begin{equation}\label{eq:prod}
+                  \beta(a,b)=\max_{a<q\le b}\alpha_q .
+\end{equation}
+At level $m\ge b$, the requirement $L_a^m$ already imposes the
+range conditions for the first $a$ factors by injectivity within
+each tower. Testing factors $a<q\le b$ gives a separator. Conversely
+on the slice supported in any one such factor, $L_a^m$ imposes no
+condition and $L_b^m$ imposes exactly the range condition of that
+factor. Thus every separator restricts to its range on this slice.
+
+Taking all factors the same realizes $\Pie{\alpha+2}$, and the
+same argument for $s^{\N}$ gives $\Pie5$. A strictly increasing sequence
+of indices cofinal below a nonzero countable limit $\lambda$ gives
+the unattained case $\Pie\lambda$. For a successor $\alpha=\kappa+1$
+with $\kappa\in\mathcal A$ put $\alpha_1=\alpha$ and
+$\alpha_q=\kappa$ for $q>1$. This realizes $\Dif{\alpha+1}$.
+For example the first difference class comes from
+$E_4\times s^{\N}$.
+
+\subsection{A relative rank missing from the absolute list}
+
+There is one remaining family of difference classes. Let $\lambda$
+be a nonzero countable limit and $\alpha=\lambda+2$. The product
+construction would ask for a factor of rank $\lambda+1$, which is
+impossible by \eqref{eq:force}. We arrange for a test of this rank
+to become available \emph{after} one row has passed. That row will
+require a vector to belong to the domain of a functional. Later
+rows will compare the value of the functional with newly visible
+data.
+
+Put $X=X_\lambda$, $Y=Y_\lambda$ and $\phi=\phi_\lambda$ from
+Lemma~\ref{lem:code}. Use $W=\ell^1\subset Z=\ell^2$ and
+$v=(1/n)_{n\ge1}\in Z\setminus W$. On $M=W+\R v$ write
+$\psi(w+t v)=t$. The set $M$ and inverse images under $\psi$ of
+open subsets of $\R$ are $F_\sigma$ in $Z$. Indeed, the bounded
+closed balls of $W$ are closed in $Z$ by the partial sum test.
+Adding a compact interval of multiples of $v$ preserves closedness,
+and countably many such sums suffice.
+
+For a pair $(x,y)\in Y\times Z$ impose
+\begin{equation}\label{eq:cell}
+                    x\in X,\qquad y-\phi(x)v\in W .
+\end{equation}
+With the norm
+$\max\{\|x\|_X,\|y-\phi(x)v\|_W,\|y\|_Z\}$ these pairs form a Banach
+space $B$ isomorphic to $X\times W$. Its range is dense in $Y\times Z$,
+since after choosing $x$ close to its target we can approximate
+any desired $y$ using the dense coset $\phi(x)v+W$.
+
+Define $F$ by imposing \eqref{eq:cell} at every position $(j,i)$
+with $j,i\ge1$, subject to
+\[
+       (x_{ji})_{j,i}\in c_0(Y),\qquad
+       (y_{ji})_{i}\in c_0(Z)\quad\text{for every }j.
+\]
+Here $c_0(Y)$ is indexed by all pairs. At stage $m\ge1$ take the
+maximum of the following norms:
+\begin{enumerate}
+\item the supremum norm of the entire $x$ array,
+\item the supremum norms of the $y$ rows with $j<m$,
+\item the $B$ norms of pairs with $j,i<m$.
+\end{enumerate}
+These seminorms define a separable Fréchet topology, by identifying
+the matching coordinates in the product of the indicated Banach
+spaces. The completion $V_m$ consists of precisely the data in
+(1)--(3), with the matching coordinates identified. To check density,
+truncate to finite arrays, keeping the finitely many $B$ pairs.
+Use density of $B$ for the remaining visible pairs, and density of
+$X$ at positions where only $x$ is visible. Complete the finite
+array by choosing matching $y$ entries and putting zeros elsewhere.
+
+In $V_m$ membership in $I_m$ has the following description:
+\begin{align}
+   &x_{ji}\in X &&\text{at all positions},\notag\\
+   &y_{ji}\in M,\quad \psi(y_{ji})=\phi(x_{ji})
+                      &&\text{whenever }j<m.             \label{eq:visible}
+\end{align}
+For sufficiency, if $j\ge m$ choose $y_{ji}$ in the prescribed
+coset with norm less than $2^{-i}$, using density of $W$. This
+fills all hidden rows with no new obstruction. The first line is
+$\Pie{\lambda+2}$. On its domain the second line is relatively
+$\Pie{\lambda+1}$, by (1) of Lemma~\ref{lem:code} and the bounds
+for $M,\psi$. Indeed, after imposing $y_{ji}\in M$, inequality
+of the two scalars is tested by disjoint basic intervals, and the
+relative equality test extends to a $\Pie{\lambda+1}$ set on the
+ambient space. The domain condition on $y$ itself is of lower rank.
+
+This gives $\beta(0,b)\le\lambda+2$. For $1\le a<b$ the first
+line of \eqref{eq:visible} already holds on $L_a^b$. Extending the
+relative second line gives a separator of rank $\lambda+1$ at
+level $b$. To see sharpness, take any $m\ge b$. Use just one
+position $j=a$, $i\ge m$, setting $y=0$ and all other entries zero.
+Only the $Y$ norm of this $x$ is used at stage $m$. Given a
+$\Sig\lambda$ set $D$ in Baire space, use the unit ball code of
+Lemma~\ref{lem:code} with $\phi(x)=\mathbf 1_{D^c}$. The resulting
+map into $V_m$ is continuous. Its values always belong to $L_a^m$,
+since that row of $y$ is hidden at stage $a$. On $D$ they belong
+to $I_m$, and off $D$ they lie outside $L_b^m$ since $0\ne\phi(x)$.
+Taking $D\notin\Pie\lambda$ excludes every separator of rank at
+most $\lambda$. Thus
+\[
+        \beta(a,b)=\lambda+1\quad(1\le a<b),\qquad
+        \beta(0,b)=\lambda+2\quad(b\ge2),
+\]
+where the last equality follows by monotonicity and
+\eqref{eq:force}. We have obtained $\Dif{\lambda+3}$ by case (3)
+of Theorem~\ref{th:ranks}. This completes the proof of
+Theorem~\ref{th:list}.
+
+\Needspace{15\baselineskip}
+\subsection*{Verification}
+The accompanying Lean files verify twenty-one statements.
+They include the convergent dyadic primitive and the splitting
+test \eqref{eq:test} under the coordinate properties of
+\mbox{Lemma~\ref{lem:rows}}, the existence of measurable primitives
+in each completion and the measurable inverse limit hypotheses.
+They also check the weighted identity of Theorem~\ref{th:universal},
+the finite exception arguments in the rank bounds,
+the kernel inclusion in Lemma~\ref{lem:gap} from the local closure
+bound and the convergence test in Lemma~\ref{lem:code}. These
+are partial checks. The category arguments, the universal family
+and the transfinite constructions are proved in the text. The
+separate exact computations compare the dyadic series on finite
+groups with averaging over the group and check finite truncations
+of the opening example.
+
+\section*{Acknowledgment}
+The author set the research objective and requested explicit proofs
+and reproducible checks. Astra, an AI assistant from OpenAI, selected
+the extension problem, developed the constructions and proofs,
+reviewed the literature, wrote the manuscript and prepared the
+exact computations and partial Lean verification.
+
+\Needspace{32\baselineskip}
+\begin{thebibliography}{11}
+\bibitem{BMMMV}
+J. Bonet, M. Maestre, G. Metafune, V. B. Moscatelli and D. Vogt,
+\href{https://www2.math.uni-wuppertal.de/~vogt/preprints/Eigene/63.pdf}{Every
+quojection is the quotient of a countable product of Banach spaces},
+in \emph{Advances in the Theory of Fréchet Spaces}, T. Terzioğlu
+(ed.), Kluwer, 1989, 355--356.
+
+\bibitem{Brown}
+L. G. Brown,
+\href{https://msp.org/pjm/1971/39-1/pjm-v39-n1-p06-p.pdf}{Extensions
+of topological groups},
+\emph{Pacific J. Math.} \textbf{39} (1971), 71--78.
+
+\bibitem{Cabello}
+F. Cabello Sánchez,
+\href{https://doi.org/10.4064/fm178-3-5}{Quasi-homomorphisms},
+\emph{Fund. Math.} \textbf{178} (2003), 255--270.
+
+\bibitem{CCL}
+M. Casarosa, A. Codenotti and M. Lupini,
+\href{https://www.tac.mta.ca/tac/volumes/45/17/45-17abs.html}{Homological
+algebra of pro-Lie Polish abelian groups},
+\emph{Theory Appl. Categ.} \textbf{45} (2026), no.~17, 602--659.
+
+\bibitem{DG}
+L. Ding and S. Gao,
+\href{https://doi.org/10.1016/j.aim.2016.11.019}{Non-Archimedean
+abelian Polish groups and their actions},
+\emph{Adv. Math.} \textbf{307} (2017), 312--343. Numbering as in
+\href{https://arxiv.org/abs/1512.07677v1}{arXiv:1512.07677v1}.
+
+\bibitem{Kechris}
+A. S. Kechris,
+\href{https://doi.org/10.1007/978-1-4612-4190-4}{\emph{Classical
+Descriptive Set Theory}}, Graduate Texts in Mathematics 156,
+Springer, 1995.
+
+\bibitem{KL}
+A. S. Kechris and A. Louveau,
+\href{https://doi.org/10.1090/S0894-0347-97-00221-X}{The classification
+of hypersmooth Borel equivalence relations},
+\emph{J. Amer. Math. Soc.} \textbf{10} (1997), 215--242.
+
+\bibitem{Lupini}
+M. Lupini, Complexity classes of Polish subgroups,
+\href{https://arxiv.org/abs/2202.01965v2}{arXiv:2202.01965v2},
+26 November 2026.
+
+\bibitem{Exact}
+M. Lupini, The exact completion of the category of Polish groups,
+\href{https://arxiv.org/abs/2608.13693v2}{arXiv:2608.13693v2},
+27 August 2026.
+
+\bibitem{Martin}
+D. A. Martin,
+\href{https://doi.org/10.2307/1971035}{Borel determinacy},
+\emph{Ann. of Math.} (2) \textbf{102} (1975), 363--371.
+
+\bibitem{Richter}
+L. Richter, All Borel group extensions of finite-dimensional real
+space are trivial,
+\href{https://arxiv.org/abs/2505.07216v1}{arXiv:2505.07216v1},
+12 May 2025.
+\end{thebibliography}
+\end{document}

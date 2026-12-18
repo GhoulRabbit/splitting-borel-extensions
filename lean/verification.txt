@@ -1,0 +1,37 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Mathlib pin in lakefile.toml. Fresh build with -DwarningAsError=true.
+Only the named mathematical statements below are checked.
+
+TailSplit/Diagonal.lean  SHA-256 0878275a838535f6c556a5426625572d717cafe503c73ea2ef56bc4a17267cbe
+TailSplit/Dyadic.lean  SHA-256 96f010912f3ff08324fa8866cb6eb94a9868e7aab56b95df34615781fc4b1c3e
+TailSplit/Criterion.lean  SHA-256 1d333d27e05a2975d9c02c2af9961d6f0f2c653af0bb13cd3af502d4a397f40c
+TailSplit/Channels.lean  SHA-256 c12af21891f02cde692c2e3cabda98c62d46c88bacbb3dc91b7e6eceb5ffdc79
+TailSplit/Gap.lean  SHA-256 2829895a983184c94ef346ba0fb4da1f22f0fcbb5141832c7ca9d6bbac5d57c8
+TailSplit/Spikes.lean  SHA-256 e8b0120cd58a38656fe77c8dd6abdf326de13bcffae6217ec403e4ea0917ebe0
+TailSplit/Weights.lean  SHA-256 b01b2e616afec6eefafacf8070250095c6cd5b07fedc4d2e53023522e8c4a67b
+TailSplit.lean  SHA-256 1660d2825000d4f8823ee1128422c5de76919edaea9a13e5f7b1af398dd0734e
+
+TailSplit.eventually_prefix  [propext]
+TailSplit.cofinal_choice  [Classical.choice, Quot.sound, propext]
+TailSplit.glue_iff  [Classical.choice, Quot.sound, propext]
+TailSplit.double_identity  [Classical.choice, Quot.sound, propext]
+TailSplit.step_difference  [Classical.choice, Quot.sound, propext]
+TailSplit.finite_telescope  [Classical.choice, Quot.sound, propext]
+TailSplit.term_summable  [Classical.choice, Quot.sound, propext]
+TailSplit.dyadic_primitive  [Classical.choice, Quot.sound, propext]
+TailSplit.diff_additive  [propext]
+TailSplit.splitting_criterion  [Classical.choice, Quot.sound, propext]
+TailSplit.two_level  []
+TailSplit.channels_iff  [Classical.choice, Quot.sound, propext]
+TailSplit.disjoint_pieces  [Classical.choice, Quot.sound, propext]
+TailSplit.closure_of_ball  [Classical.choice, Quot.sound, propext]
+TailSplit.kernel_inclusion  [Classical.choice, Quot.sound, propext]
+TailSplit.spikes_zero_iff  [Classical.choice, Quot.sound, propext]
+TailSplit.spikes_converge_iff  [Classical.choice, Quot.sound, propext]
+TailSplit.cutoff_zero  [Classical.choice, Quot.sound, propext]
+TailSplit.cutoff_one  [Classical.choice, Quot.sound, propext]
+TailSplit.cutoff_support  [Classical.choice, Quot.sound, propext]
+TailSplit.weighted_agreement  [Classical.choice, Quot.sound, propext]
+
+7 proof modules, one aggregate import, 21 theorems.
+Exit status 0.

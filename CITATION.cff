@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Cite the version of the preprint used in your work."
+title: "Splitting Borel extensions by Fréchet spaces"
+type: software
+authors:
+  - family-names: Nie
+    given-names: Zirun
+    affiliation: "Qiuzhen College, Tsinghua University"
+version: "1.0"
+date-released: "2026-12-19"
+repository-code: "https://github.com/GhoulRabbit/splitting-borel-extensions"
+url: "https://ghoulrabbit.github.io/splitting-borel-extensions/"
+preferred-citation:
+  type: report
+  title: "Splitting Borel extensions by Fréchet spaces"
+  authors:
+    - family-names: Nie
+      given-names: Zirun
+  year: 2026
+  month: 12
+  version: "1.0"
+  url: "https://github.com/GhoulRabbit/splitting-borel-extensions/tree/v1.0"
