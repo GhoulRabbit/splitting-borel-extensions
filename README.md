@@ -5,7 +5,9 @@ Preprint 1.0 · 19 December 2026
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [Preprint page](https://ghoulrabbit.github.io/splitting-borel-extensions/) · [Cite this version](https://github.com/GhoulRabbit/splitting-borel-extensions/tree/v1.0) · [Lean statements](lean/README.md) · [Exact tests](check/verify.py)
 
-## When does every Borel abelian extension split?
+## Universal splitting of Borel abelian extensions
+
+When does every Borel abelian extension split?
 
 Let $P$ be a non-Archimedean abelian Polish group and $E$ a separable real Fréchet space. Write $H^2_{\mathrm{Bor}}(P,E)$ for symmetric normalized Borel two-cocycles modulo Borel coboundaries.
 
@@ -35,4 +37,4 @@ For the PDF, run `xelatex -no-shell-escape paper.tex` three times with Times New
 
 Zirun Nie (2026). *Splitting Borel extensions by Fréchet spaces*. Version 1.0. https://github.com/GhoulRabbit/splitting-borel-extensions/tree/v1.0
 
-The author set the research objective and requested explicit proofs and reproducible checks. Astra, an AI assistant from OpenAI, selected the question, developed the constructions and proofs, searched the literature, wrote the manuscript, and implemented the tests and partial Lean proofs.
+I set the research objective and requested explicit proofs and reproducible checks. Astra, an AI assistant from OpenAI, selected the question, developed the constructions and proofs, searched the literature, wrote the manuscript, and implemented the tests and partial Lean proofs.
