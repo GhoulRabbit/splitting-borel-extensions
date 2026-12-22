@@ -15,7 +15,7 @@ lake env python -B verify.py --report rerun.txt
 
 [verify.py](verify.py) copies the proof sources to a fresh directory, takes Mathlib and its dependencies from the Lean search path, rebuilds with warnings treated as errors and inspects the axioms of every named theorem. The [included log](verification.txt) gives the compiler version, source hashes and axiom lists. An independent build from a different checkout may have a different version header.
 
-## What is proved
+## Formal statements and hypotheses
 
 * [Dyadic](TailSplit/Dyadic.lean) checks the double identity, the one-step and finite telescoping identities, norm summability, and the primitive formula on an additive abelian group with values in a real Banach space. The defect is assumed symmetric, bounded and subject to the cocycle identity. The local reduction to such a defect and the extension off an open subgroup use additional arguments in Section 3.
 * [Diagonal](TailSplit/Diagonal.lean) checks the quantifiers in the diagonal step. Each block may have its own index type. Rowwise eventual liftability plus eventual coherence gives one lift per entry that works on the tail of every row. No uniform tail is assumed.
